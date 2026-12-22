@@ -69,11 +69,13 @@ Windows 10 (1803+) and Windows 11 ship with `curl.exe` in
 (`Win+R`, type `cmd`, press Enter) and download the file to your home directory:
 
 ```bat
-curl -fsSL "https://raw.githubusercontent.com/<you>/<repo>/main/ssh-copy-id.cmd" -o "%USERPROFILE%\ssh-copy-id.cmd"
+curl -fsSL "https://raw.githubusercontent.com/C-Fu/ssh-copy-id-for-Windows/main/ssh-copy-id.cmd" -o "%USERPROFILE%\ssh-copy-id.cmd"
 ```
 
-Replace the URL with wherever the file is hosted (a GitHub raw URL, an internal
-server, a gist, ...). For a file served from a machine on your LAN:
+That URL points at this project's repository
+([C-Fu/ssh-copy-id-for-Windows](https://github.com/C-Fu/ssh-copy-id-for-Windows),
+branch `main`); substitute your own location if you host the file elsewhere.
+For a file served from a machine on your LAN:
 
 ```bat
 curl -fsSL "http://192.168.1.10/tools/ssh-copy-id.cmd" -o "%USERPROFILE%\ssh-copy-id.cmd"
@@ -93,13 +95,13 @@ Useful variants:
 
 ```bat
 :: print the file to the console instead of saving it
-curl -fsSL "https://raw.githubusercontent.com/<you>/<repo>/main/ssh-copy-id.cmd"
+curl -fsSL "https://raw.githubusercontent.com/C-Fu/ssh-copy-id-for-Windows/main/ssh-copy-id.cmd"
 
 :: show response headers only, to check the URL exists
-curl -fsSI "https://raw.githubusercontent.com/<you>/<repo>/main/ssh-copy-id.cmd"
+curl -fsSI "https://raw.githubusercontent.com/C-Fu/ssh-copy-id-for-Windows/main/ssh-copy-id.cmd"
 
 :: save into the current directory
-curl -fsSL "https://raw.githubusercontent.com/<you>/<repo>/main/ssh-copy-id.cmd" -o ssh-copy-id.cmd
+curl -fsSL "https://raw.githubusercontent.com/C-Fu/ssh-copy-id-for-Windows/main/ssh-copy-id.cmd" -o ssh-copy-id.cmd
 
 :: verify the download
 findstr /C:"@echo off" "%USERPROFILE%\ssh-copy-id.cmd"
@@ -122,7 +124,7 @@ This is where cmd differs from a Linux shell, and it trips people up:
 
   ```bat
   curl -fsSL ^
-       "https://raw.githubusercontent.com/<you>/<repo>/main/ssh-copy-id.cmd" ^
+       "https://raw.githubusercontent.com/C-Fu/ssh-copy-id-for-Windows/main/ssh-copy-id.cmd" ^
        -o "%USERPROFILE%\ssh-copy-id.cmd"
   ```
 - **Use `-o` rather than `>`** when possible: `curl ... > file` also works, but
@@ -133,7 +135,7 @@ This is where cmd differs from a Linux shell, and it trips people up:
 If `where curl` finds nothing, you can fall back to PowerShell:
 
 ```bat
-powershell -NoProfile -Command "Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/<you>/<repo>/main/ssh-copy-id.cmd' -OutFile \"$env:USERPROFILE\ssh-copy-id.cmd\""
+powershell -NoProfile -Command "Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/C-Fu/ssh-copy-id-for-Windows/main/ssh-copy-id.cmd' -OutFile \"$env:USERPROFILE\ssh-copy-id.cmd\""
 ```
 
 > Note: in PowerShell, `curl` is an alias for `Invoke-WebRequest` with different
