@@ -10,6 +10,31 @@ Git Bash, no Cygwin.
 ssh-copy-id [-f] [-n] [-i identity_file] [-p port] [-o ssh_option] [user@]hostname
 ```
 
+## Quickstart
+
+Install and use it in two commands from cmd:
+
+```bat
+:: download to your home folder
+curl -fsSL "https://raw.githubusercontent.com/C-Fu/ssh-copy-id-for-Windows/main/ssh-copy-id.cmd" -o "%USERPROFILE%\ssh-copy-id.cmd"
+
+:: install your default key on a host
+"%USERPROFILE%\ssh-copy-id.cmd" user@server.example.com
+```
+
+To call it as `ssh-copy-id` from anywhere, put its folder on `PATH` once
+(see [Putting it on PATH](#putting-it-on-path)):
+
+```bat
+setx PATH "%PATH%;%USERPROFILE%"
+:: open a new cmd window, then:
+ssh-copy-id user@server.example.com
+```
+
+All you need is the OpenSSH client (`ssh.exe`), which ships with Windows
+10/11 - see [Requirements](#requirements).
+
+- [Quickstart](#quickstart)
 - [What it does](#what-it-does)
 - [Requirements](#requirements)
 - [Installation](#installation)
