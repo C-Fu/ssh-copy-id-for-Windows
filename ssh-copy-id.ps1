@@ -2,6 +2,8 @@
 <#
 .SYNOPSIS
     Install your public key on a remote host, like OpenSSH's ssh-copy-id.
+    by Adri 'C-Fu' Idzwan Mansor
+    c-fu@homelab.my
 
 .DESCRIPTION
     Windows PowerShell implementation of ssh-copy-id(1). It copies a public key
