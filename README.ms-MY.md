@@ -24,7 +24,12 @@ Larikan direk daripada GitHub:
 ```powershell
 $url = "https://raw.githubusercontent.com/C-Fu/ssh-copy-id-for-Windows/main/ssh-copy-id.cmd"; $file = Join-Path $env:TEMP "ssh-copy-id-$PID.cmd"; try { Invoke-WebRequest $url -OutFile $file; if ($?) { & $file user@hostname } } finally { Remove-Item $file -ErrorAction SilentlyContinue }
 ```
-Ganti user@hostname dengan username dan ip atau hostname mesen.
+
+```bat
+curl -fsSL https://raw.githubusercontent.com/C-Fu/ssh-copy-id-for-Windows/main/ssh-copy-id.cmd -o "%TEMP%\ssh-copy-id.cmd" && call "%TEMP%\ssh-copy-id.cmd" user@192.168.1.100 && del "%TEMP%\ssh-copy-id.cmd"
+```
+Ganti user@hostname dengan username dan ip atau hostname mesen. Tak perlu muat turun.
+
 
 Muat turun dan jalankan sama ada versi cmd atau versi PowerShell.
 
