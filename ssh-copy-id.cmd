@@ -2,7 +2,7 @@
 rem ssh-copy-id for Windows cmd.exe
 rem Installs your public key on a remote host's ~/.ssh/authorized_keys, like
 rem the ssh-copy-id(1) script shipped with OpenSSH.
-rem
+rem by Adri 'C-Fu' Idzwan Mansor
 rem Usage: ssh-copy-id [-f] [-n] [-i identity_file] [-p port] [-o ssh_option] [user@]hostname
 
 setlocal EnableExtensions
