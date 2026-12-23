@@ -1,10 +1,18 @@
-# ssh-copy-id for Windows cmd.exe
+# ssh-copy-id for Windows (cmd.exe and PowerShell)
 
-`ssh-copy-id.cmd` is a native Windows batch reimplementation of OpenSSH's
-[`ssh-copy-id(1)`](https://man.openbsd.org/ssh-copy-id) shell script. It installs
-your public key in the `~/.ssh/authorized_keys` file of a remote machine so you can
-log in with `ssh` without typing a password, straight from `cmd.exe` - no WSL, no
-Git Bash, no Cygwin.
+Two native Windows implementations of OpenSSH's
+[`ssh-copy-id(1)`](https://man.openbsd.org/ssh-copy-id) shell script:
+
+- [`ssh-copy-id.cmd`](ssh-copy-id.cmd) - batch file for `cmd.exe`
+- [`ssh-copy-id.ps1`](ssh-copy-id.ps1) - PowerShell script
+
+Both install your public key in the `~/.ssh/authorized_keys` file of a remote
+machine so you can log in with `ssh` without typing a password - no WSL, no Git
+Bash, no Cygwin.
+
+**Languages:** English | [Bahasa Melayu](README.ms-MY.md)
+
+**Repository:** [C-Fu/ssh-copy-id-for-Windows](https://github.com/C-Fu/ssh-copy-id-for-Windows)
 
 ```
 ssh-copy-id [-f] [-n] [-i identity_file] [-p port] [-o ssh_option] [user@]hostname
@@ -12,34 +20,36 @@ ssh-copy-id [-f] [-n] [-i identity_file] [-p port] [-o ssh_option] [user@]hostna
 
 ## Quickstart
 
-Install and use it in two commands from cmd:
+Download and run either version.
+
+**cmd.exe**
 
 ```bat
-:: download to your home folder
 curl -fsSL "https://raw.githubusercontent.com/C-Fu/ssh-copy-id-for-Windows/main/ssh-copy-id.cmd" -o "%USERPROFILE%\ssh-copy-id.cmd"
-
-:: install your default key on a host
 "%USERPROFILE%\ssh-copy-id.cmd" user@server.example.com
 ```
 
-To call it as `ssh-copy-id` from anywhere, put its folder on `PATH` once
-(see [Putting it on PATH](#putting-it-on-path)):
+**PowerShell**
 
-```bat
-setx PATH "%PATH%;%USERPROFILE%"
-:: open a new cmd window, then:
-ssh-copy-id user@server.example.com
+```powershell
+curl.exe -fsSL "https://raw.githubusercontent.com/C-Fu/ssh-copy-id-for-Windows/main/ssh-copy-id.ps1" -o "$env:USERPROFILE\ssh-copy-id.ps1"
+powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\ssh-copy-id.ps1" user@server.example.com
 ```
 
-All you need is the OpenSSH client (`ssh.exe`), which ships with Windows
-10/11 - see [Requirements](#requirements).
+`curl.exe` is spelled out because in PowerShell `curl` is an alias for
+`Invoke-WebRequest`. `-ExecutionPolicy Bypass` keeps a freshly downloaded
+script runnable; see [Running the PowerShell script](#running-the-powershell-script).
+
+## Contents
 
 - [Quickstart](#quickstart)
 - [What it does](#what-it-does)
 - [Requirements](#requirements)
 - [Installation](#installation)
   - [Downloading with curl from cmd](#downloading-with-curl-from-cmd)
-  - [Putting it on PATH](#putting-it-on-path)
+  - [Downloading with PowerShell](#downloading-with-powershell)
+  - [Running the PowerShell script](#running-the-powershell-script)
+  - [Putting them on PATH](#putting-them-on-path)
 - [Usage](#usage)
 - [Options](#options)
 - [Examples](#examples)
@@ -62,18 +72,20 @@ Given a host you can already reach with `ssh` (for example with a password), it:
 4. Prints `Number of key(s) added: N`, or the familiar warning
    `All keys were skipped because they already exist on the remote system`.
 
-After that, `ssh user@host` should log in with the key.
+After that, `ssh user@host` should log in with the key. Both the `.cmd` and the
+`.ps1` version do exactly the same remote work and print the same messages.
 
 ## Requirements
 
 | Component | Requirement |
 | --- | --- |
-| OS | Windows 10 (1809+) or Windows 11, running `cmd.exe` |
+| OS | Windows 10 (1809+) or Windows 11 |
+| Shell | `cmd.exe` for the `.cmd` version; Windows PowerShell 5.1+ (built in) or PowerShell 7+ for the `.ps1` version |
 | SSH client | OpenSSH for Windows (`ssh.exe`, `ssh-add.exe`, `ssh-keygen.exe`). Installed by default on modern Windows; otherwise *Settings -> Apps -> Optional features -> OpenSSH Client*. |
 | Remote host | A POSIX-ish shell (Linux, BSD, macOS, ...). The remote side uses `sh`, `mkdir`, `touch`, `cat`, `tr`, `mv`, `grep` and `rm`. |
 | Optional | The Windows `ssh-agent` service, only if you want keys loaded in an agent to be picked up automatically. |
 
-Check what you have from cmd:
+Check what you have:
 
 ```bat
 where ssh
@@ -82,25 +94,31 @@ where curl
 curl --version
 ```
 
+```powershell
+Get-Command ssh
+ssh -V
+$PSVersionTable.PSVersion
+```
+
 ## Installation
 
-`ssh-copy-id.cmd` is a single, dependency-free batch file. Save it anywhere and
-either call it by path or put its folder on `PATH`.
+Both files are single, dependency-free scripts. Save them anywhere and either
+call them by path or put their folder on `PATH`.
 
 ### Downloading with curl from cmd
 
 Windows 10 (1803+) and Windows 11 ship with `curl.exe` in
 `C:\Windows\System32`, so this works in a plain cmd window. Open cmd
-(`Win+R`, type `cmd`, press Enter) and download the file to your home directory:
+(`Win+R`, type `cmd`, press Enter) and download the files to your home directory:
 
 ```bat
 curl -fsSL "https://raw.githubusercontent.com/C-Fu/ssh-copy-id-for-Windows/main/ssh-copy-id.cmd" -o "%USERPROFILE%\ssh-copy-id.cmd"
+curl -fsSL "https://raw.githubusercontent.com/C-Fu/ssh-copy-id-for-Windows/main/ssh-copy-id.ps1" -o "%USERPROFILE%\ssh-copy-id.ps1"
 ```
 
-That URL points at this project's repository
-([C-Fu/ssh-copy-id-for-Windows](https://github.com/C-Fu/ssh-copy-id-for-Windows),
-branch `main`); substitute your own location if you host the file elsewhere.
-For a file served from a machine on your LAN:
+Those URLs point at this project's repository (branch `main`); substitute your
+own location if you host the files elsewhere. For a file served from a machine
+on your LAN:
 
 ```bat
 curl -fsSL "http://192.168.1.10/tools/ssh-copy-id.cmd" -o "%USERPROFILE%\ssh-copy-id.cmd"
@@ -157,42 +175,86 @@ This is where cmd differs from a Linux shell, and it trips people up:
 - **Proxies** are taken from the `HTTPS_PROXY` / `HTTP_PROXY` environment
   variables (`set HTTPS_PROXY=http://proxy:8080`), or pass `--proxy`.
 
-If `where curl` finds nothing, you can fall back to PowerShell:
+### Downloading with PowerShell
 
-```bat
-powershell -NoProfile -Command "Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/C-Fu/ssh-copy-id-for-Windows/main/ssh-copy-id.cmd' -OutFile \"$env:USERPROFILE\ssh-copy-id.cmd\""
+In a PowerShell window, `curl` is an alias for `Invoke-WebRequest` with
+completely different syntax - use `curl.exe` for the real curl, or use the
+PowerShell cmdlet directly:
+
+```powershell
+curl.exe -fsSL "https://raw.githubusercontent.com/C-Fu/ssh-copy-id-for-Windows/main/ssh-copy-id.ps1" -o "$env:USERPROFILE\ssh-copy-id.ps1"
+
+# or, without curl:
+Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/C-Fu/ssh-copy-id-for-Windows/main/ssh-copy-id.ps1" -OutFile "$env:USERPROFILE\ssh-copy-id.ps1"
 ```
 
-> Note: in PowerShell, `curl` is an alias for `Invoke-WebRequest` with different
-> syntax. In a PowerShell window use `curl.exe` to get the real curl.
+Note that PowerShell uses `$env:USERPROFILE`, not `%USERPROFILE%`, and that
+`$`-expressions (`%h`, `%p`, ...) are *not* expanded by PowerShell, so
+`-o "ProxyCommand=ssh jump nc %h %p"` arrives at ssh exactly as typed.
 
-### Putting it on PATH
+### Running the PowerShell script
 
-Once `ssh-copy-id.cmd` is in a folder, either call it with its full path, or add
-the folder to `PATH`. To add your user folder permanently (open a **new** cmd
+```powershell
+.\ssh-copy-id.ps1 user@server.example.com
+
+# if your execution policy blocks scripts:
+powershell -ExecutionPolicy Bypass -File .\ssh-copy-id.ps1 user@server.example.com
+```
+
+Check the policy with `Get-ExecutionPolicy`. If scripts are disabled
+(`Restricted` or `AllSigned`), either use the one-off `-ExecutionPolicy Bypass`
+form above, or allow local scripts permanently for your account:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```
+
+Files downloaded from the internet also carry the *Mark of the Web*, which
+`RemoteSigned` refuses to run. Unblock them once:
+
+```powershell
+Unblock-File .\ssh-copy-id.ps1
+# or: Get-Item .\ssh-copy-id.ps1 | Unblock-File
+```
+
+### Putting them on PATH
+
+Once the scripts are in a folder, either call them with their full path, or add
+the folder to `PATH`. To add your user folder permanently (open a **new**
 window afterwards):
 
 ```bat
 setx PATH "%PATH%;%USERPROFILE%"
 ```
 
+`setx` writes the *expanded* value, so run it once - repeating it appends the
+path again and again - and it truncates values longer than 1024 characters. If
+you are unsure about your `PATH`, prefer editing it from *System Properties ->
+Environment Variables*. You can also just copy the files into a folder that is
+already on `PATH`.
+
 Then verify:
 
 ```bat
 where ssh-copy-id.cmd
+where ssh-copy-id.ps1
 ssh-copy-id -h
 ```
 
-`setx` writes the *expanded* value, so run it once - repeating it appends the
-path again and again - and it truncates values longer than 1024 characters. If
-you are unsure about your `PATH`, prefer editing it from *System Properties ->
-Environment Variables*. You can also just copy the
-file into a folder that is already on `PATH`.
+```powershell
+ssh-copy-id.ps1 -h
+```
 
 ## Usage
 
 ```bat
+:: cmd.exe
 ssh-copy-id [options] [user@]hostname
+```
+
+```powershell
+# PowerShell
+.\ssh-copy-id.ps1 [-i identity_file] [-p port] [-o ssh_option[,ssh_option]] [-f] [-n] [-h] [user@]hostname
 ```
 
 Options must come **before** the host name (same as the Linux script, which uses
@@ -204,17 +266,20 @@ installed, subsequent logins use it.
 
 ## Options
 
-| Option | Description |
-| --- | --- |
-| `-i file` | Public key file to install. If `file` does not exist but `file.pub` does, `file.pub` is used. Default: see [How it works](#how-it-works). |
-| `-p port` | Port to connect to on the remote host (passed to `ssh` as `-p port`). |
-| `-o opt` | Extra option passed to `ssh`, for example `StrictHostKeyChecking=no` or `ConnectTimeout=10`. Can be repeated. |
-| `-f` | Force: install the key even if it is already present. |
-| `-n` | Dry run: print the `ssh` command that would be executed and do nothing. |
-| `-h`, `--help`, `-?` | Show help. |
-| `--` | End of options: the next argument is the host, even if it starts with `-`. |
+| Option | cmd.exe | PowerShell | Description |
+| --- | --- | --- | --- |
+| `-i file` | yes | `-IdentityFile` (alias `-i`) | Public key file to install. If `file` does not exist but `file.pub` does, `file.pub` is used. Default: see [How it works](#how-it-works). |
+| `-p port` | yes | `-Port` (alias `-p`) | Port to connect to on the remote host (passed to `ssh` as `-p port`). |
+| `-o opt` | repeatable | `-SshOption` (alias `-o`) | Extra option passed to `ssh`, e.g. `StrictHostKeyChecking=accept-new`. The cmd version repeats `-o opt`; the PowerShell version takes a comma-separated list: `-o opt1,opt2`. |
+| `-f` | yes | `-Force` (alias `-f`) | Force: install the key even if it is already present. |
+| `-n` | yes | `-DryRun` (alias `-n`) | Dry run: print the `ssh` command that would be executed and do nothing. |
+| `-h` | yes | `-Help` (alias `-h`; `-?` also works) | Show help. |
+| `--` | yes | only in a PowerShell session | End of options: the next argument is the host, even if it starts with `-`. |
+| `-Target` | - | yes | Host and extra ssh arguments; use it for hosts that start with `-` when `--` is not available (e.g. with `powershell -File`). |
 
 ## Examples
+
+cmd.exe:
 
 ```bat
 :: install your default key on the host, logging in as your current user name
@@ -239,14 +304,32 @@ ssh-copy-id -f admin@192.168.1.20
 ssh-copy-id -o ConnectTimeout=5 -o "ProxyCommand=ssh jump nc %h %p" target.internal
 ```
 
+PowerShell:
+
+```powershell
+.\ssh-copy-id.ps1 server.example.com
+.\ssh-copy-id.ps1 -p 2222 admin@192.168.1.20
+.\ssh-copy-id.ps1 -i "$env:USERPROFILE\.ssh\id_ed25519.pub" deploy@web01
+.\ssh-copy-id.ps1 -o StrictHostKeyChecking=accept-new pi@raspberrypi.local
+.\ssh-copy-id.ps1 -n -p 2222 admin@192.168.1.20
+.\ssh-copy-id.ps1 -f admin@192.168.1.20
+
+# several -o options: comma-separated list, each value quoted if it has spaces
+.\ssh-copy-id.ps1 -o ConnectTimeout=5,"ProxyCommand=ssh jump nc %h %p" target.internal
+```
+
 ## How it works
 
-1. **Argument parsing.** Options are read one at a time. cmd.exe splits
-   arguments not only at spaces but also at `,`, `;` and `=`, so
-   `-o Port=22` arrives as three tokens. The script glues them back together
-   (`Port` + `=` + `22`). Values containing spaces must be quoted by the caller.
+1. **Argument parsing.**
+   - *cmd.exe* splits arguments not only at spaces but also at `,`, `;` and `=`,
+     so `-o Port=22` arrives as three tokens. The batch file glues them back
+     together (`Port` + `=` + `22`). Values containing spaces must be quoted.
+   - *PowerShell* binds named parameters directly and does not split at `=`,
+     so `-o Port=22` just works. A named parameter can only be given once per
+     call, which is why several `-o` values are passed as a comma-separated
+     list and split by the script.
 2. **Key selection** (when `-i` is not given):
-   1. `%USERPROFILE%\.ssh\id_ed25519.pub`
+   1. `%USERPROFILE%\.ssh\id_ed25519.pub` (`$env:USERPROFILE` in PowerShell)
    2. `id_ecdsa.pub`, `id_rsa.pub`, `id_dsa.pub`
    3. any other `id*.pub`
    4. keys loaded in `ssh-agent` (`ssh-add -L`), written to a temporary file that
@@ -268,7 +351,7 @@ ssh-copy-id -o ConnectTimeout=5 -o "ProxyCommand=ssh jump nc %h %p" target.inter
    ```
 
    `umask 077` makes the new files private (`700`/`600`), and the exit code `3`
-   signals "already present" back to the batch file. The CRLF cleanup matters on
+   signals "already present" back to the script. The CRLF cleanup matters on
    Windows: a public key file saved with Notepad-style line endings would
    otherwise end in a stray `\r`, which can make the key unusable.
 4. **Reporting.** Exit code `3` prints the "already exists" warning, `0` prints
@@ -287,8 +370,8 @@ Only one connection is made, so you are prompted for the password at most once.
 
 - **Single connection.** The Linux script often uses `ControlMaster` to reuse
   one connection between its install and verification steps. Windows OpenSSH
-  has no connection multiplexing, so this script does everything in one remote
-  command to keep it to one password prompt.
+  has no connection multiplexing, so both Windows scripts do everything in one
+  remote command to keep it to one password prompt.
 - **CRLF stripping.** Key files with Windows line endings are normalized
   remotely. The Linux script copies bytes as-is.
 - **Key selection order** is fixed (`id_ed25519` first, then agent keys) rather
@@ -296,10 +379,20 @@ Only one connection is made, so you are prompted for the password at most once.
 - **No `restorecon`.** The SELinux relabeling step from the Linux script is
   skipped (not meaningful for a Windows client; the remote is untouched by it).
 - **No post-install login test.** Since a second SSH connection would prompt for
-  the password again on Windows, the script only checks the installation result
+  the password again on Windows, the scripts only check the installation result
   (exit code / duplicate detection), not a follow-up key login.
-- **`echo(` instead of `echo.`** for blank lines, because some current cmd builds
-  mis-parse `echo.`.
+
+### Between the cmd and PowerShell versions
+
+- `-o` is repeatable in the batch file; PowerShell accepts a comma-separated
+  list instead (a named parameter cannot be repeated).
+- `--` works in the batch file in every context; in PowerShell it works in a
+  PowerShell session but not when arguments are passed through
+  `powershell -File` - use `-Target` there.
+- PowerShell adds long parameter names (`-IdentityFile`, `-Port`, ...) and `-?`
+  for help; the short forms are kept as aliases.
+- The PowerShell script is subject to the execution policy; the batch file is
+  not.
 
 ## Troubleshooting
 
@@ -310,14 +403,13 @@ Install the OpenSSH Client optional feature, or add
 **`ssh-copy-id: no identities found`**
 Create a key with `ssh-keygen -t ed25519`, or point at one with `-i`.
 If you keep your keys in an agent, start the service (these are PowerShell
-commands; run them from a PowerShell window or prefix with
-`powershell -Command "..."`):
+commands):
 `Get-Service ssh-agent`, `Set-Service ssh-agent -StartupType Automatic`,
 `Start-Service ssh-agent`, `ssh-add`.
 
 **It keeps asking for the password / `Permission denied (publickey)` afterwards**
 - The remote `~/.ssh` must be `700` and `authorized_keys` `600`, owned by the
-  login user. The script creates them with `umask 077`, but pre-existing files
+  login user. The scripts create them with `umask 077`, but pre-existing files
   with bad permissions are not fixed:
   `ssh user@host "chmod 700 ~/.ssh && chmod 600 ~/.ssh/authorized_keys"`.
 - The server may disallow key auth (`PubkeyAuthentication no`) or only allow
@@ -336,29 +428,43 @@ appended.
 **Host key changed / `REMOTE HOST IDENTIFICATION HAS CHANGED`**
 Remove the stale entry: `ssh-keygen -R hostname`.
 
-**`-o` values break**
-cmd splits at `=`: the script rejoins simple values (`-o Port=22`), but values
-with spaces must be quoted (`-o "ProxyCommand=ssh jump nc %h %p"`), and a `&`
-inside a value is best avoided (cmd treats it as a command separator in some
+**`-o` values break in cmd**
+cmd splits at `=`: the batch file rejoins simple values (`-o Port=22`), but
+values with spaces must be quoted (`-o "ProxyCommand=ssh jump nc %h %p"`), and a
+`&` inside a value is best avoided (cmd treats it as a command separator in some
 quoting situations).
 
+**`ParameterAlreadyBound` / "parameter 'SshOption' is specified more than once"**
+PowerShell cannot repeat a named parameter. Combine values into one
+comma-separated list: `-o opt1,opt2`.
+
+**"running scripts is disabled on this system" / "cannot be loaded because running scripts is disabled"**
+The execution policy blocks `.ps1` files. Use
+`powershell -ExecutionPolicy Bypass -File .\ssh-copy-id.ps1 ...`, or
+`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`. If the file was
+downloaded, also run `Unblock-File .\ssh-copy-id.ps1`.
+
+**In PowerShell, `curl` does something else**
+`curl` is an alias for `Invoke-WebRequest` there. Use `curl.exe` for the real
+curl.
+
 **The password prompt does not appear**
-The prompt comes from `ssh.exe` itself, not from this script. Test the plain
+The prompt comes from `ssh.exe` itself, not from these scripts. Test the plain
 login first: `ssh user@host`. If that hangs or fails, fix that before using
 `ssh-copy-id`.
 
 **`'echo.' is not recognized`**
-Only relevant if you modify the script: use `echo(` instead of `echo.` for a
+Only relevant if you modify the batch file: use `echo(` instead of `echo.` for a
 blank line on current cmd builds.
 
 ## Security notes
 
-- The script never stores your password; authentication is handled by `ssh.exe`.
+- The scripts never store your password; authentication is handled by `ssh.exe`.
 - Only **public** keys are transmitted. The private key stays local.
 - The remote side uses `umask 077`, so newly created `~/.ssh` and
   `authorized_keys` are private to your account.
 - Like any shell command, the remote command string is executed by your login
-  shell - use the script only against hosts you trust.
+  shell - use the scripts only against hosts you trust.
 - `-o StrictHostKeyChecking=no` disables host key verification; prefer
   `accept-new`, which trusts a host on first use but still notices changes.
 
@@ -370,8 +476,12 @@ Remove the key from the remote machine:
 ssh user@host "sed -i '/<the key comment>/d' ~/.ssh/authorized_keys"
 ```
 
-and delete the script:
+and delete the scripts:
 
 ```bat
 del "%USERPROFILE%\ssh-copy-id.cmd"
+```
+
+```powershell
+Remove-Item "$env:USERPROFILE\ssh-copy-id.ps1"
 ```
