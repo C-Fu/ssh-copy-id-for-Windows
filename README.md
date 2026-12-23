@@ -1,4 +1,5 @@
 # ssh-copy-id for Windows (cmd.exe and PowerShell)
+**Languages:** English | [Bahasa Melayu](README.ms-MY.md)
 
 Two native Windows implementations of OpenSSH's
 [`ssh-copy-id(1)`](https://man.openbsd.org/ssh-copy-id) shell script:
@@ -10,15 +11,17 @@ Both install your public key in the `~/.ssh/authorized_keys` file of a remote
 machine so you can log in with `ssh` without typing a password - no WSL, no Git
 Bash, no Cygwin.
 
-**Languages:** English | [Bahasa Melayu](README.ms-MY.md)
-
-**Repository:** [C-Fu/ssh-copy-id-for-Windows](https://github.com/C-Fu/ssh-copy-id-for-Windows)
-
 ```
 ssh-copy-id [-f] [-n] [-i identity_file] [-p port] [-o ssh_option] [user@]hostname
 ```
 
 ## Quickstart
+
+Run direct from GitHub:
+```powershell
+$url = "https://raw.githubusercontent.com/C-Fu/ssh-copy-id-for-Windows/main/ssh-copy-id.cmd"; $file = Join-Path $env:TEMP "ssh-copy-id-$PID.cmd"; try { Invoke-WebRequest $url -OutFile $file; if ($?) { & $file user@hostname } } finally { Remove-Item $file -ErrorAction SilentlyContinue }
+```
+replace user@hostname with the username and ip or hostname of the target machine.
 
 Download and run either version.
 
