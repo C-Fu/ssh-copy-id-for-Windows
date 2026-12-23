@@ -21,7 +21,14 @@ Run direct from GitHub:
 ```powershell
 $url = "https://raw.githubusercontent.com/C-Fu/ssh-copy-id-for-Windows/main/ssh-copy-id.cmd"; $file = Join-Path $env:TEMP "ssh-copy-id-$PID.cmd"; try { Invoke-WebRequest $url -OutFile $file; if ($?) { & $file user@hostname } } finally { Remove-Item $file -ErrorAction SilentlyContinue }
 ```
+
+```bat
+curl -fsSL https://raw.githubusercontent.com/C-Fu/ssh-copy-id-for-Windows/main/ssh-copy-id.cmd -o "%TEMP%\ssh-copy-id.cmd" && call "%TEMP%\ssh-copy-id.cmd" user@192.168.1.100 && del "%TEMP%\ssh-copy-id.cmd"
+```
+
 replace user@hostname with the username and ip or hostname of the target machine.
+
+
 
 Download and run either version.
 
